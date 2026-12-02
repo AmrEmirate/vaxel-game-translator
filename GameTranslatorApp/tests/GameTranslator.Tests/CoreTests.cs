@@ -47,22 +47,24 @@ public class CoreTests
         var tempDb = Path.Combine(Path.GetTempPath(), $"vaxel_test_{Guid.NewGuid():N}.db");
         try
         {
-            using var db = new TranslationDatabaseService();
-            db.Open(tempDb, preloadIntoMemory: true);
-            db.UpsertTranslation("Max, are you okay?", "Max, kamu baik-baik saja?", "Episode 1");
+            using (var db = new TranslationDatabaseService())
+            {
+                db.Open(tempDb, preloadIntoMemory: true);
+                db.UpsertTranslation("Max, are you okay?", "Max, kamu baik-baik saja?", "Episode 1");
 
-            // Warm-up JIT regex & SHA256 once, then verify < 1 ms lookup
-            _ = db.Translate("<tag>Warmup</tag>");
-            var res = db.Translate("  <color=#FFD700>Max</color>,   are you   okay? \n");
+                // Warm-up JIT regex & SHA256 once, then verify < 1 ms lookup
+                _ = db.Translate("<tag>Warmup</tag>");
+                var res = db.Translate("  <color=#FFD700>Max</color>,   are you   okay? \n");
 
-            Assert.True(res.Found);
-            Assert.Equal("Max, kamu baik-baik saja?", res.TranslatedText);
-            Assert.True(res.LatencyMs < 1.0, $"Expected < 1 ms lookup, got {res.LatencyMs} ms");
+                Assert.True(res.Found);
+                Assert.Equal("Max, kamu baik-baik saja?", res.TranslatedText);
+                Assert.True(res.LatencyMs < 1.0, $"Expected < 1 ms lookup, got {res.LatencyMs} ms");
 
-            // Missing entry falls back cleanly to original text
-            var miss = db.Translate("Unknown dialogue line");
-            Assert.False(miss.Found);
-            Assert.Equal("Unknown dialogue line", miss.TranslatedText);
+                // Missing entry falls back cleanly to original text
+                var miss = db.Translate("Unknown dialogue line");
+                Assert.False(miss.Found);
+                Assert.Equal("Unknown dialogue line", miss.TranslatedText);
+            }
         }
         finally
         {
@@ -77,28 +79,30 @@ public class CoreTests
         var pipeName = $"GameTranslatorTestPipe_{Guid.NewGuid():N}";
         try
         {
-            using var db = new TranslationDatabaseService();
-            db.Open(tempDb, preloadIntoMemory: true);
-            db.UpsertTranslation("This action will have consequences.", "Tindakan ini akan memiliki konsekuensi.");
-
-            using var server = new NamedPipeServerService(db, pipeName);
-            var tcs = new TaskCompletionSource<TranslationLookupResult>();
-            server.SubtitleTranslated += r => tcs.TrySetResult(r);
-            server.Start();
-
-            await using (var client = new NamedPipeClientStream(".", pipeName, PipeDirection.Out))
+            using (var db = new TranslationDatabaseService())
             {
-                await client.ConnectAsync(2000);
-                var bytes = Encoding.UTF8.GetBytes("This action will have consequences.\n");
-                await client.WriteAsync(bytes);
-                await client.FlushAsync();
+                db.Open(tempDb, preloadIntoMemory: true);
+                db.UpsertTranslation("This action will have consequences.", "Tindakan ini akan memiliki konsekuensi.");
+
+                using var server = new NamedPipeServerService(db, pipeName);
+                var tcs = new TaskCompletionSource<TranslationLookupResult>();
+                server.SubtitleTranslated += r => tcs.TrySetResult(r);
+                server.Start();
+
+                await using (var client = new NamedPipeClientStream(".", pipeName, PipeDirection.Out))
+                {
+                    await client.ConnectAsync(2000);
+                    var bytes = Encoding.UTF8.GetBytes("This action will have consequences.\n");
+                    await client.WriteAsync(bytes);
+                    await client.FlushAsync();
+                }
+
+                var result = await tcs.Task.WaitAsync(TimeSpan.FromSeconds(3));
+                Assert.True(result.Found);
+                Assert.Equal("Tindakan ini akan memiliki konsekuensi.", result.TranslatedText);
+
+                await server.StopAsync();
             }
-
-            var result = await tcs.Task.WaitAsync(TimeSpan.FromSeconds(3));
-            Assert.True(result.Found);
-            Assert.Equal("Tindakan ini akan memiliki konsekuensi.", result.TranslatedText);
-
-            await server.StopAsync();
         }
         finally
         {

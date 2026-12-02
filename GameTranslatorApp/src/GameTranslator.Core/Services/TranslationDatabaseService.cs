@@ -165,8 +165,14 @@ public sealed partial class TranslationDatabaseService : IDisposable
     {
         _memoryCache.Clear();
         _cacheLoaded = false;
-        _connection?.Dispose();
-        _connection = null;
+        if (_connection is not null)
+        {
+            var conn = _connection;
+            _connection = null;
+            conn.Close();
+            conn.Dispose();
+            SqliteConnection.ClearPool(conn);
+        }
         DatabasePath = null;
     }
 
