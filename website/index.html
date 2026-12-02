@@ -1,260 +1,149 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vaxel Game Translator — Terjemahan Game Real-Time &lt; 1 ms untuk Windows</title>
-  <meta name="description" content="Main game PC berbahasa Indonesia secara real-time tanpa delay OCR. Sistem Pre-Downloaded Translation Pack, Direct Engine Hook, dan Safe OCR Anti-Cheat Mode." />
+  <title>Vaxel Game Translator — Subtitle Game Bahasa Indonesia untuk Windows</title>
+  <meta name="description" content="Aplikasi desktop Windows (.NET 8) untuk menampilkan subtitle Bahasa Indonesia secara real-time di atas game menggunakan Pre-Downloaded Pack, Direct Hook, dan Safe Screen OCR." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            vaxel: {
-              bg: '#0B0F19',
-              card: '#131A2A',
-              border: '#1E293B',
-              cyan: '#38BDF8',
-              emerald: '#10B981',
-              amber: '#F59E0B',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #0B0D12; color: #E2E8F0; }
+    code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
 </head>
-<body class="bg-vaxel-bg text-slate-100 font-sans antialiased overflow-x-hidden">
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 backdrop-blur-xl bg-vaxel-bg/85 border-b border-vaxel-border">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center font-extrabold text-vaxel-bg text-sm">VX</div>
-        <div>
-          <span class="font-bold tracking-tight text-white">VAXEL</span>
-          <span class="text-xs text-vaxel-cyan font-mono ml-1.5 hidden sm:inline">TRANSLATOR</span>
-        </div>
+  <!-- Top Bar -->
+  <header class="border-b border-slate-800/80 bg-[#0B0D12]/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-5 h-14 flex items-center justify-between">
+      <a href="#" class="font-semibold text-white tracking-tight text-sm flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span>Vaxel Game Translator</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
-        <a href="#perbandingan" class="hover:text-vaxel-cyan transition">Perbandingan</a>
-        <a href="#engine" class="hover:text-vaxel-cyan transition">Engine &amp; Anti-Cheat</a>
-        <a href="#cara-pakai" class="hover:text-vaxel-cyan transition">Cara Pakai</a>
-      </nav>
-      <a href="https://github.com/AmrEmirate/vaxel-game-translator/releases/latest/download/GameTranslator-win-x64.zip"
-         class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-vaxel-cyan text-vaxel-bg font-semibold text-sm hover:bg-sky-300 transition shadow-lg shadow-sky-500/20">
-        <span>Download .EXE</span>
-      </a>
+      <div class="flex items-center gap-5 text-xs text-slate-400">
+        <a href="#packs" class="hover:text-white transition">Daftar Pack</a>
+        <a href="#cara-kerja" class="hover:text-white transition">Cara Kerja</a>
+        <a href="https://github.com/AmrEmirate/vaxel-game-translator" target="_blank" rel="noopener" class="hover:text-white transition">GitHub</a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6">
-    <div class="absolute inset-0 pointer-events-none overflow-hidden">
-      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-sky-500/15 blur-[120px] rounded-full"></div>
-    </div>
+  <main class="max-w-4xl mx-auto px-5 py-14 space-y-16">
 
-    <div class="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-6 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vaxel-card border border-vaxel-border text-xs font-mono text-vaxel-cyan">
-          <span class="w-2 h-2 rounded-full bg-vaxel-emerald animate-pulse"></span>
-          <span>v1.0.0 • Windows 10 / 11 (64-bit) • Gratis</span>
-        </div>
+    <!-- Hero -->
+    <section class="space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs mono text-slate-400 bg-[#12151E] border border-slate-800 rounded-md px-2.5 py-1">
+        <span>v1.1.0</span>
+        <span class="text-slate-600">•</span>
+        <span>Windows 10 / 11 (x64)</span>
+        <span class="text-slate-600">•</span>
+        <span>Open Source</span>
+      </div>
 
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
-          Main Game Bahasa Indonesia <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Tanpa Delay.</span>
-        </h1>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-snug max-w-2xl">
+        Subtitle game Bahasa Indonesia secara real-time, langsung dari database lokal.
+      </h1>
 
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-          Lupakan OCR konvensional yang lambat 1–2 detik dan sering salah baca font. Vaxel menggunakan <strong class="text-white">Pre-Downloaded Translation Pack</strong> &amp; <strong class="text-white">Direct Engine Hook</strong> dengan latensi lokal <code class="text-vaxel-cyan font-mono">&lt; 1 ms</code> — dan otomatis mengunci <strong class="text-vaxel-amber">Safe OCR Mode</strong> untuk game ber-Anti-Cheat.
+      <p class="text-slate-400 text-base leading-relaxed max-w-2xl">
+        Vaxel menggabungkan <strong class="text-slate-200 font-medium">Pre-Downloaded Translation Pack</strong> (SQLite lokal) dengan <strong class="text-slate-200 font-medium">Direct Engine Hook</strong> untuk game offline, serta <strong class="text-slate-200 font-medium">Windows Screen OCR</strong> yang aman untuk game online ber-Anti-Cheat.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="https://github.com/AmrEmirate/vaxel-game-translator/releases/latest/download/GameTranslator-win-x64.zip"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>Download Windows x64 (.zip)</span>
+        </a>
+        <a href="https://github.com/AmrEmirate/vaxel-game-translator/releases" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#12151E] hover:bg-[#181C28] border border-slate-800 text-slate-200 font-medium text-sm transition">
+          <span>Catatan Rilis</span>
+        </a>
+      </div>
+
+      <p class="text-xs text-slate-500">
+        Ukuran ~65 MB (self-contained, tidak perlu install .NET). Pastikan game berjalan di mode <em>Borderless Windowed</em> agar overlay tampil di atas game.
+      </p>
+    </section>
+
+    <!-- What's Inside / Two Modes -->
+    <section id="cara-kerja" class="grid sm:grid-cols-2 gap-4">
+      <div class="p-5 rounded-xl bg-[#12151E] border border-slate-800/90 space-y-2">
+        <div class="text-xs mono text-emerald-400">GAME OFFLINE / SINGLE-PLAYER</div>
+        <h2 class="text-base font-semibold text-white">Direct Hook + SQLite Lokal</h2>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Adapter UE4SS (Unreal Engine) atau BepInEx (Unity) mengirim teks dialog ke <code class="text-slate-300">\\.\pipe\GameTranslatorPipe</code>. Terjemahan dicocokkan lewat indeks SHA-256 di RAM tanpa perlu internet.
         </p>
+      </div>
+      <div class="p-5 rounded-xl bg-[#12151E] border border-slate-800/90 space-y-2">
+        <div class="text-xs mono text-amber-400">GAME ONLINE / ANTI-CHEAT</div>
+        <h2 class="text-base font-semibold text-white">Safe Screen OCR (Tanpa Hook)</h2>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Jika <code class="text-slate-300">has_anticheat: true</code>, aplikasi otomatis memblokir hook/memori dan membaca area subtitle layar memakai <code class="text-slate-300">Windows.Media.Ocr</code> bawaan Windows.
+        </p>
+      </div>
+    </section>
 
-        <div class="flex flex-col sm:flex-row gap-3 pt-2">
-          <a href="https://github.com/AmrEmirate/vaxel-game-translator/releases/latest/download/GameTranslator-win-x64.zip"
-             class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-vaxel-cyan text-vaxel-bg font-bold text-base hover:bg-sky-300 transition shadow-xl shadow-sky-500/25">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
-            <span>Download for Windows (.zip)</span>
-          </a>
-          <a href="https://github.com/AmrEmirate/vaxel-game-translator/releases" target="_blank" rel="noopener"
-             class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-vaxel-card border border-vaxel-border text-slate-200 font-semibold text-sm hover:border-sky-500/50 transition">
-            <span>Lihat Semua Rilis &amp; Source</span>
-          </a>
+    <!-- Available Packs -->
+    <section id="packs" class="space-y-4">
+      <div class="flex items-end justify-between">
+        <div>
+          <h2 class="text-lg font-semibold text-white">Translation Pack Tersedia</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Bisa diunduh langsung dari dalam aplikasi atau manual di bawah ini. Anda juga bisa mengimpor file CSV sendiri di aplikasi.</p>
         </div>
+      </div>
 
-        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-vaxel-border/80 text-xs sm:text-sm">
+      <div class="divide-y divide-slate-800/80 rounded-xl border border-slate-800/90 bg-[#12151E] overflow-hidden text-sm">
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div class="font-mono font-bold text-vaxel-cyan text-lg">&lt; 1 ms</div>
-            <div class="text-slate-400">SQLite SHA-256 Lookup</div>
+            <div class="font-medium text-white">Life is Strange Remastered</div>
+            <div class="text-xs text-slate-400 mono mt-0.5">LIS.exe • Unreal Engine 4 • Direct Hook</div>
           </div>
+          <a href="https://raw.githubusercontent.com/AmrEmirate/vaxel-game-translator/main/GameTranslatorApp/packs/lis_remastered_pack.zip"
+             class="text-xs font-medium text-sky-400 hover:text-sky-300 shrink-0">Unduh Pack (.zip) →</a>
+        </div>
+
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div class="font-mono font-bold text-vaxel-emerald text-lg">100%</div>
-            <div class="text-slate-400">Offline Saat Bermain</div>
+            <div class="font-medium text-white">The Elder Scrolls V: Skyrim SE</div>
+            <div class="text-xs text-slate-400 mono mt-0.5">SkyrimSE.exe • Creation Engine • Direct Hook</div>
           </div>
+          <a href="https://raw.githubusercontent.com/AmrEmirate/vaxel-game-translator/main/GameTranslatorApp/packs/skyrim_se_pack.zip"
+             class="text-xs font-medium text-sky-400 hover:text-sky-300 shrink-0">Unduh Pack (.zip) →</a>
+        </div>
+
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div class="font-mono font-bold text-vaxel-amber text-lg">Dual-Mode</div>
-            <div class="text-slate-400">Anti-Cheat Guardrail</div>
+            <div class="font-medium text-white">VALORANT (Anti-Cheat Protected)</div>
+            <div class="text-xs text-amber-400/90 mono mt-0.5">VALORANT-Win64-Shipping.exe • Safe OCR Locked</div>
           </div>
+          <a href="https://raw.githubusercontent.com/AmrEmirate/vaxel-game-translator/main/GameTranslatorApp/packs/valorant_ocr_pack.zip"
+             class="text-xs font-medium text-sky-400 hover:text-sky-300 shrink-0">Unduh Pack (.zip) →</a>
         </div>
       </div>
+    </section>
 
-      <!-- Interactive Mockup Preview -->
-      <div class="lg:col-span-6">
-        <div class="rounded-2xl bg-vaxel-card border border-vaxel-border shadow-2xl overflow-hidden">
-          <div class="px-4 py-2.5 bg-[#0F1524] border-b border-vaxel-border flex items-center justify-between text-xs font-mono text-slate-400">
-            <span>Vaxel Game Translator — Live Hub</span>
-            <span class="text-vaxel-emerald">● Pipe Connected</span>
-          </div>
-          <div class="p-5 space-y-4">
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div class="p-3.5 rounded-xl bg-vaxel-bg border border-vaxel-border">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-semibold text-sm text-white">Life is Strange</span>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-vaxel-emerald">DIRECT HOOK</span>
-                </div>
-                <p class="text-xs text-slate-400">LIS.exe • Unreal Engine 4</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-vaxel-bg border border-vaxel-border">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-semibold text-sm text-white">VALORANT</span>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-vaxel-amber">OCR LOCKED</span>
-                </div>
-                <p class="text-xs text-slate-400">Anti-Cheat Protected</p>
-              </div>
-            </div>
+    <!-- Quick Start -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-semibold text-white">Cara Pakai Singkat</h2>
+      <ol class="space-y-2 text-sm text-slate-400 list-decimal list-inside">
+        <li>Ekstrak <code class="text-slate-200">GameTranslator-win-x64.zip</code> lalu jalankan <code class="text-slate-200">GameTranslator.exe</code>.</li>
+        <li>Pilih game di <strong class="text-slate-200 font-medium">Daftar Game &amp; Pack</strong> (atau klik <strong class="text-slate-200 font-medium">+ Impor CSV / Game Baru</strong> untuk game lain).</li>
+        <li>Klik <strong class="text-slate-200 font-medium">Atur Posisi Overlay</strong> untuk menggeser kotak subtitle ke posisi yang pas di layar Anda, lalu kunci kembali.</li>
+        <li>Untuk game Unreal Engine offline, pasang script UE4SS lewat menu <strong class="text-slate-200 font-medium">Overlay &amp; Pasang Mod</strong>.</li>
+      </ol>
+    </section>
 
-            <div class="p-4 rounded-xl bg-gradient-to-b from-slate-900 to-black border border-sky-500/30 text-center space-y-2">
-              <div class="text-[11px] font-mono text-slate-400">TRANSPARENT CLICK-THROUGH OVERLAY</div>
-              <div id="demo-sub" class="text-lg sm:text-xl font-semibold text-white">
-                "Max, kamu baik-baik saja?"
-              </div>
-              <div id="demo-meta" class="text-[11px] font-mono text-vaxel-cyan">
-                VAXEL LOCAL DB • 0.142 ms
-              </div>
-            </div>
+  </main>
 
-            <div class="flex flex-wrap gap-2 justify-center">
-              <button onclick="setDemo('Max, kamu baik-baik saja?', '0.142 ms')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">Dialog 1</button>
-              <button onclick="setDemo('Tindakan ini akan memiliki konsekuensi.', '0.098 ms')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">Dialog 2</button>
-              <button onclick="setDemo('Selamat datang di Akademi Blackwell.', '0.115 ms')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">Dialog 3</button>
-            </div>
-          </div>
-        </div>
-      </div>
+  <footer class="border-t border-slate-800/80 py-6 px-5">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Vaxel Game Translator</span>
+      <a href="https://github.com/AmrEmirate/vaxel-game-translator" target="_blank" rel="noopener" class="hover:text-slate-300 transition">github.com/AmrEmirate/vaxel-game-translator</a>
     </div>
-  </section>
-
-  <!-- Comparison Table -->
-  <section id="perbandingan" class="py-16 px-4 sm:px-6 border-t border-vaxel-border bg-[#0D1322]">
-    <div class="max-w-5xl mx-auto">
-      <div class="text-center mb-10">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Kenapa Vaxel Jauh Lebih Cepat?</h2>
-        <p class="text-slate-400 mt-2 text-sm sm:text-base">Proses terjemahan dipindahkan ke awal (pre-download pack), bukan saat sedang bertarung atau dialog berlangsung.</p>
-      </div>
-
-      <div class="overflow-x-auto rounded-2xl border border-vaxel-border bg-vaxel-card">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-[#0F1524] text-slate-300 border-b border-vaxel-border">
-            <tr>
-              <th class="p-4">Aspek</th>
-              <th class="p-4 text-slate-400">Screen OCR Konvensional</th>
-              <th class="p-4 text-vaxel-cyan">Vaxel Direct Hook + Pack</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-vaxel-border/70">
-            <tr>
-              <td class="p-4 font-medium text-white">Sumber Teks</td>
-              <td class="p-4 text-slate-400">Screenshot piksel layar</td>
-              <td class="p-4 text-slate-200">Langsung dari engine / widget game</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-medium text-white">Kecepatan Muncul</td>
-              <td class="p-4 text-rose-400 font-mono">500 ms – 2000 ms</td>
-              <td class="p-4 text-vaxel-emerald font-mono font-bold">&lt; 1 ms (SQLite RAM Cache)</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-medium text-white">Akurasi Teks</td>
-              <td class="p-4 text-slate-400">80% – 95% (tergantung font)</td>
-              <td class="p-4 text-slate-200">100% akurat sesuai teks asli</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-medium text-white">Kebutuhan Internet</td>
-              <td class="p-4 text-slate-400">Wajib online saat main</td>
-              <td class="p-4 text-vaxel-emerald">100% Offline saat main</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-medium text-white">Keamanan Anti-Cheat</td>
-              <td class="p-4 text-slate-400">Aman (OCR)</td>
-              <td class="p-4 text-vaxel-amber">Otomatis kunci ke Mode OCR saat <code class="font-mono">has_anticheat: true</code></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Engines & 3-Step Install -->
-  <section id="engine" class="py-16 px-4 sm:px-6 border-t border-vaxel-border">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
-      <div class="space-y-4">
-        <h2 class="text-2xl font-bold text-white">Dukungan Multi-Engine &amp; One-Click Mod</h2>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div class="p-4 rounded-xl bg-vaxel-card border border-vaxel-border">
-            <div class="font-semibold text-vaxel-cyan text-sm">Unreal Engine 4 &amp; 5</div>
-            <p class="text-xs text-slate-400 mt-1">Adapter UE4SS Lua + One-Click <code class="font-mono">.pak</code> Mod Installer ke folder <code class="font-mono">~mods</code>.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-vaxel-card border border-vaxel-border">
-            <div class="font-semibold text-vaxel-cyan text-sm">Unity Engine</div>
-            <p class="text-xs text-slate-400 mt-1">Plugin BepInEx + Harmony untuk komponen <code class="font-mono">TMP_Text</code> &amp; <code class="font-mono">UI.Text</code>.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-vaxel-card border border-vaxel-border">
-            <div class="font-semibold text-vaxel-emerald text-sm">Named Pipe Super Cepat</div>
-            <p class="text-xs text-slate-400 mt-1">Komunikasi lokal via <code class="font-mono">\\.\pipe\GameTranslatorPipe</code> tanpa beban jaringan.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-vaxel-card border border-vaxel-border">
-            <div class="font-semibold text-vaxel-amber text-sm">Anti-Cheat Safe OCR</div>
-            <p class="text-xs text-slate-400 mt-1">Untuk game online (Valorant, Genshin), hook diblokir otomatis demi keamanan akun.</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="cara-pakai" class="p-6 rounded-2xl bg-vaxel-card border border-vaxel-border space-y-4">
-        <h2 class="text-2xl font-bold text-white">3 Langkah Mulai Bermain</h2>
-        <ol class="space-y-3 text-sm text-slate-300">
-          <li class="flex gap-3">
-            <span class="w-6 h-6 rounded-full bg-vaxel-cyan text-vaxel-bg font-bold flex items-center justify-center shrink-0 text-xs">1</span>
-            <span><strong>Download &amp; Ekstrak</strong> file <code class="text-vaxel-cyan font-mono">GameTranslator-win-x64.zip</code> lalu jalankan <code class="text-white font-mono">GameTranslator.exe</code>.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="w-6 h-6 rounded-full bg-vaxel-cyan text-vaxel-bg font-bold flex items-center justify-center shrink-0 text-xs">2</span>
-            <span><strong>Pilih Game &amp; Aktifkan Pack</strong> di katalog (atau pasang mod <code class="font-mono">.pak</code> dengan 1 klik).</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="w-6 h-6 rounded-full bg-vaxel-cyan text-vaxel-bg font-bold flex items-center justify-center shrink-0 text-xs">3</span>
-            <span><strong>Jalankan Game</strong> dalam mode <em>Borderless Windowed</em> agar subtitle overlay transparan tampil mulus di atas layar.</span>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="py-8 px-4 sm:px-6 border-t border-vaxel-border text-center text-xs text-slate-500">
-    <p>© 2026 <span class="text-slate-300 font-semibold">Vaxel</span> — Real-Time Game Translator for Windows. Open-source di <a href="https://github.com/AmrEmirate/vaxel-game-translator" target="_blank" class="text-vaxel-cyan hover:underline">GitHub</a>.</p>
   </footer>
 
-  <script>
-    function setDemo(text, ms) {
-      document.getElementById('demo-sub').textContent = '"' + text + '"';
-      document.getElementById('demo-meta').textContent = 'VAXEL LOCAL DB • ' + ms;
-    }
-  </script>
 </body>
 </html>

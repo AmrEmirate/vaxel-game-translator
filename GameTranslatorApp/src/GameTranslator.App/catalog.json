@@ -1,5 +1,5 @@
 {
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.1.0",
   "updated_at": "2026-12-02",
   "games": [
     {
@@ -10,7 +10,8 @@
       "has_anticheat": false,
       "recommended_mode": "direct_hook",
       "hook_adapter": "ue4ss_subtitle_pipe",
-      "version": "1.0.0",
+      "version": "1.1.0",
+      "pack_url": "https://raw.githubusercontent.com/AmrEmirate/vaxel-game-translator/main/GameTranslatorApp/packs/lis_remastered_pack.zip",
       "description": "Game naratif Unreal Engine 4. Mendukung Direct Hook UE4SS (< 1 ms) dan One-Click .pak Mod Installer."
     },
     {
@@ -21,7 +22,8 @@
       "has_anticheat": false,
       "recommended_mode": "direct_hook",
       "hook_adapter": "skse_subtitle_pipe",
-      "version": "1.0.0",
+      "version": "1.1.0",
+      "pack_url": "https://raw.githubusercontent.com/AmrEmirate/vaxel-game-translator/main/GameTranslatorApp/packs/skyrim_se_pack.zip",
       "description": "RPG Single-Player offline. Aman menggunakan Direct Hook dengan latensi database lokal < 1 ms."
     },
     {
@@ -32,7 +34,8 @@
       "has_anticheat": true,
       "recommended_mode": "ocr_safe",
       "hook_adapter": "windows_media_ocr",
-      "version": "1.0.0",
+      "version": "1.1.0",
+      "pack_url": "https://raw.githubusercontent.com/AmrEmirate/vaxel-game-translator/main/GameTranslatorApp/packs/valorant_ocr_pack.zip",
       "description": "Game Online dengan Vanguard Anti-Cheat. Direct Hook dikunci otomatis; hanya Mode OCR Aman yang diizinkan."
     }
   ]

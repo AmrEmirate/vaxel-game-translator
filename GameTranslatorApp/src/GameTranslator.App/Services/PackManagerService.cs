@@ -3,6 +3,7 @@ using System.IO.Compression;
 using System.Net.Http;
 using System.Text.Json;
 using GameTranslator.Core.Models;
+using GameTranslator.Core.Services;
 
 namespace GameTranslator.App.Services;
 
@@ -18,12 +19,14 @@ public sealed class PackManagerService
 
     public string AppBaseDirectory { get; }
     public string PacksDirectory { get; }
+    public string AdaptersDirectory { get; }
     public string LocalCatalogPath { get; }
 
     public PackManagerService(string? baseDir = null)
     {
         AppBaseDirectory = baseDir ?? AppContext.BaseDirectory;
         PacksDirectory = Path.Combine(AppBaseDirectory, "packs");
+        AdaptersDirectory = Path.Combine(AppBaseDirectory, "adapters");
         LocalCatalogPath = Path.Combine(AppBaseDirectory, "catalog.json");
         Directory.CreateDirectory(PacksDirectory);
     }
@@ -91,7 +94,7 @@ public sealed class PackManagerService
     public async Task<string> DownloadAndInstallPackAsync(GameProfile profile, IProgress<double>? progress = null, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(profile.PackUrl))
-            throw new InvalidOperationException($"Pack URL is not configured for {profile.Title}.");
+            throw new InvalidOperationException($"Pack URL belum dikonfigurasi untuk {profile.Title}.");
 
         var targetDir = Path.Combine(PacksDirectory, profile.GameId);
         Directory.CreateDirectory(targetDir);
@@ -122,7 +125,6 @@ public sealed class PackManagerService
         ZipFile.ExtractToDirectory(tempZip, targetDir, overwriteFiles: true);
         File.Delete(tempZip);
 
-        // Ensure profile.json exists even if zip only contained translations.db
         var profilePath = Path.Combine(targetDir, "profile.json");
         if (!File.Exists(profilePath))
         {
@@ -132,10 +134,62 @@ public sealed class PackManagerService
         return targetDir;
     }
 
+    /// <summary>
+    /// Mengimpor file CSV lokal (kolom: source_text,target_text,context atau dipisah koma/tab)
+    /// langsung menjadi Game Pack (profile.json + translations.db) di folder packs/.
+    /// </summary>
+    public async Task<int> ImportCsvAsPackAsync(string csvPath, GameProfile profile)
+    {
+        var targetDir = Path.Combine(PacksDirectory, profile.GameId);
+        Directory.CreateDirectory(targetDir);
+
+        var dbPath = Path.Combine(targetDir, "translations.db");
+        using var db = new TranslationDatabaseService();
+        db.Open(dbPath, preloadIntoMemory: false);
+
+        int count = 0;
+        var lines = await File.ReadAllLinesAsync(csvPath);
+        foreach (var rawLine in lines.Skip(1))
+        {
+            if (string.IsNullOrWhiteSpace(rawLine)) continue;
+            var parts = ParseCsvLine(rawLine);
+            if (parts.Count < 2) continue;
+
+            var src = parts[0].Trim();
+            var tgt = parts[1].Trim();
+            var ctx = parts.Count >= 3 ? parts[2].Trim() : null;
+            if (string.IsNullOrEmpty(src) || string.IsNullOrEmpty(tgt)) continue;
+
+            db.UpsertTranslation(src, tgt, string.IsNullOrEmpty(ctx) ? null : ctx);
+            count++;
+        }
+
+        profile.EntryCount = count;
+        var profilePath = Path.Combine(targetDir, "profile.json");
+        await File.WriteAllTextAsync(profilePath, JsonSerializer.Serialize(profile, JsonOptions));
+        return count;
+    }
+
+    public string InstallUe4ssLuaAdapter(string gameBinariesWin64Dir)
+    {
+        var sourceLua = Path.Combine(AdaptersDirectory, "ue4ss", "ue4ss_subtitle_pipe.lua");
+        if (!File.Exists(sourceLua))
+            throw new FileNotFoundException("File adapter ue4ss_subtitle_pipe.lua tidak ditemukan.", sourceLua);
+
+        var modDir = Path.Combine(gameBinariesWin64Dir, "Mods", "VaxelSubtitlePipe");
+        var scriptsDir = Path.Combine(modDir, "Scripts");
+        Directory.CreateDirectory(scriptsDir);
+
+        var destLua = Path.Combine(scriptsDir, "main.lua");
+        File.Copy(sourceLua, destLua, overwrite: true);
+        File.WriteAllText(Path.Combine(modDir, "enabled.txt"), string.Empty);
+        return modDir;
+    }
+
     public static string InstallUnrealPakMod(string sourcePakPath, string gameContentPaksDir)
     {
         if (!File.Exists(sourcePakPath))
-            throw new FileNotFoundException("Translation .pak file not found.", sourcePakPath);
+            throw new FileNotFoundException("File mod .pak tidak ditemukan.", sourcePakPath);
 
         var modsDir = Path.Combine(gameContentPaksDir, "~mods");
         Directory.CreateDirectory(modsDir);
@@ -143,5 +197,40 @@ public sealed class PackManagerService
         var destPath = Path.Combine(modsDir, Path.GetFileName(sourcePakPath));
         File.Copy(sourcePakPath, destPath, overwrite: true);
         return destPath;
+    }
+
+    private static List<string> ParseCsvLine(string line)
+    {
+        var result = new List<string>();
+        bool inQuotes = false;
+        var current = new System.Text.StringBuilder();
+
+        for (int i = 0; i < line.Length; i++)
+        {
+            char c = line[i];
+            if (c == '"')
+            {
+                if (inQuotes && i + 1 < line.Length && line[i + 1] == '"')
+                {
+                    current.Append('"');
+                    i++;
+                }
+                else
+                {
+                    inQuotes = !inQuotes;
+                }
+            }
+            else if (c == ',' && !inQuotes)
+            {
+                result.Add(current.ToString());
+                current.Clear();
+            }
+            else
+            {
+                current.Append(c);
+            }
+        }
+        result.Add(current.ToString());
+        return result;
     }
 }

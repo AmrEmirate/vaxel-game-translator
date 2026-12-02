@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
 
@@ -19,6 +20,7 @@ public partial class OverlayWindow : Window
     private static extern int SetWindowLong(IntPtr hwnd, int index, int newStyle);
 
     private readonly DispatcherTimer _autoHideTimer;
+    private bool _isEditMode;
 
     public OverlayWindow()
     {
@@ -30,8 +32,17 @@ public partial class OverlayWindow : Window
         };
         _autoHideTimer.Tick += (_, _) =>
         {
+            if (_isEditMode) return;
             _autoHideTimer.Stop();
             SubtitleContainer.Visibility = Visibility.Collapsed;
+        };
+
+        MouseLeftButtonDown += (_, e) =>
+        {
+            if (_isEditMode && e.LeftButton == MouseButtonState.Pressed)
+            {
+                DragMove();
+            }
         };
 
         PositionAtBottomCenter();
@@ -40,9 +51,40 @@ public partial class OverlayWindow : Window
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
+        ApplyClickThrough(true);
+    }
+
+    public void SetEditMode(bool enabled)
+    {
+        _isEditMode = enabled;
+        ApplyClickThrough(!enabled);
+        if (enabled)
+        {
+            _autoHideTimer.Stop();
+            SubtitleText.Text = "Geser kotak ini ke posisi subtitle game Anda, lalu klik 'Kunci Posisi Overlay'.";
+            LatencyBadge.Text = "EDIT MODE • DRAG TO MOVE";
+            SubtitleContainer.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            SubtitleContainer.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private void ApplyClickThrough(bool clickThrough)
+    {
         var hwnd = new WindowInteropHelper(this).Handle;
+        if (hwnd == IntPtr.Zero) return;
+
         int exStyle = GetWindowLong(hwnd, GWL_EXSTYLE);
-        SetWindowLong(hwnd, GWL_EXSTYLE, exStyle | WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_TOOLWINDOW);
+        if (clickThrough)
+        {
+            SetWindowLong(hwnd, GWL_EXSTYLE, exStyle | WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_TOOLWINDOW);
+        }
+        else
+        {
+            SetWindowLong(hwnd, GWL_EXSTYLE, (exStyle & ~WS_EX_TRANSPARENT) | WS_EX_LAYERED | WS_EX_TOOLWINDOW);
+        }
     }
 
     public void PositionAtBottomCenter()
@@ -56,7 +98,7 @@ public partial class OverlayWindow : Window
     {
         if (string.IsNullOrWhiteSpace(translatedText))
         {
-            SubtitleContainer.Visibility = Visibility.Collapsed;
+            if (!_isEditMode) SubtitleContainer.Visibility = Visibility.Collapsed;
             return;
         }
 
@@ -66,8 +108,11 @@ public partial class OverlayWindow : Window
             : $"PASSTHROUGH • {latencyMs:F3} ms";
         SubtitleContainer.Visibility = Visibility.Visible;
 
-        _autoHideTimer.Stop();
-        _autoHideTimer.Start();
+        if (!_isEditMode)
+        {
+            _autoHideTimer.Stop();
+            _autoHideTimer.Start();
+        }
     }
 
     public void ApplyStyle(double fontSize, double opacity)

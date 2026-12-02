@@ -1,0 +1,11 @@
+{
+  "game_id": "skyrim_se",
+  "title": "The Elder Scrolls V: Skyrim SE",
+  "process_name": "SkyrimSE.exe",
+  "engine": "creation",
+  "has_anticheat": false,
+  "recommended_mode": "direct_hook",
+  "hook_adapter": "skse_subtitle_pipe",
+  "version": "1.0.0",
+  "entry_count": 7
+}
