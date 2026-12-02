@@ -1,0 +1,39 @@
+{
+  "catalog_version": "1.0.0",
+  "updated_at": "2026-12-02",
+  "games": [
+    {
+      "game_id": "lis_remastered",
+      "title": "Life is Strange Remastered",
+      "process_name": "LIS.exe",
+      "engine": "unreal4",
+      "has_anticheat": false,
+      "recommended_mode": "direct_hook",
+      "hook_adapter": "ue4ss_subtitle_pipe",
+      "version": "1.0.0",
+      "description": "Game naratif Unreal Engine 4. Mendukung Direct Hook UE4SS (< 1 ms) dan One-Click .pak Mod Installer."
+    },
+    {
+      "game_id": "skyrim_se",
+      "title": "The Elder Scrolls V: Skyrim SE",
+      "process_name": "SkyrimSE.exe",
+      "engine": "creation",
+      "has_anticheat": false,
+      "recommended_mode": "direct_hook",
+      "hook_adapter": "skse_subtitle_pipe",
+      "version": "1.0.0",
+      "description": "RPG Single-Player offline. Aman menggunakan Direct Hook dengan latensi database lokal < 1 ms."
+    },
+    {
+      "game_id": "valorant_ocr",
+      "title": "VALORANT (Anti-Cheat Protected)",
+      "process_name": "VALORANT-Win64-Shipping.exe",
+      "engine": "unreal4",
+      "has_anticheat": true,
+      "recommended_mode": "ocr_safe",
+      "hook_adapter": "windows_media_ocr",
+      "version": "1.0.0",
+      "description": "Game Online dengan Vanguard Anti-Cheat. Direct Hook dikunci otomatis; hanya Mode OCR Aman yang diizinkan."
+    }
+  ]
+}

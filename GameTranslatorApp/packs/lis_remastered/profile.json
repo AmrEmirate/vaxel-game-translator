@@ -1,0 +1,11 @@
+{
+  "game_id": "lis_remastered",
+  "title": "Life is Strange Remastered",
+  "process_name": "LIS.exe",
+  "engine": "unreal4",
+  "has_anticheat": false,
+  "recommended_mode": "direct_hook",
+  "hook_adapter": "ue4ss_subtitle_pipe",
+  "version": "1.0.0",
+  "entry_count": 7
+}

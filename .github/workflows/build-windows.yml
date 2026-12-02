@@ -1,0 +1,58 @@
+name: Build Windows GameTranslator (.exe)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore & Run Unit Tests
+        working-directory: GameTranslatorApp
+        run: |
+          dotnet restore GameTranslator.sln
+          dotnet test tests/GameTranslator.Tests/GameTranslator.Tests.csproj --configuration Release --verbosity normal
+
+      - name: Publish Single-File Windows Executable (win-x64)
+        working-directory: GameTranslatorApp
+        run: |
+          dotnet publish src/GameTranslator.App/GameTranslator.App.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -o publish/GameTranslatorApp
+
+      - name: Bundle Packs & Adapters
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse "GameTranslatorApp/adapters" "GameTranslatorApp/publish/GameTranslatorApp/adapters"
+          Copy-Item -Recurse "GameTranslatorApp/packs" "GameTranslatorApp/publish/GameTranslatorApp/packs"
+          Compress-Archive -Path "GameTranslatorApp/publish/GameTranslatorApp/*" -DestinationPath "GameTranslator-win-x64.zip"
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameTranslator-win-x64
+          path: GameTranslator-win-x64.zip
+
+      - name: Publish GitHub Release (Direct Download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Vaxel Game Translator v1.0.0 (Windows x64)
+          files: GameTranslator-win-x64.zip
+          generate_release_notes: true
